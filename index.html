@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Premium Membership Activation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    /* Deep Violet to Indigo Gradient - Eye friendly & Professional */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Subtle background animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px); /* Modern Glassmorphism effect */
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    max-width: 450px;
+    width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: inline-block;
+  }
+
+  h1 { margin: 10px 0; font-size: 24px; font-weight: 600; }
+  
+  .pricing {
+    font-size: 48px;
+    font-weight: 600;
+    margin: 20px 0;
+    color: #fff;
+  }
+
+  .description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 25px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    background: #fff;
+    color: #764ba2;
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    background: #f8f9fa;
+  }
+
+  #qr {
+    margin-top: 25px;
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  #qr img {
+    border-radius: 12px;
+    border: 5px solid white;
+    background: white;
+  }
+
+  .secure-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  code {
+    background: rgba(0,0,0,0.2);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    display: block;
+    margin-top: 15px;
+    word-break: break-all;
+    color: #e0e0e0;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">💎 Official Premium Membership</div>
+    <h1>Unlock Lifetime Access 🛡️</h1>
+    
+    <div class="pricing">₹99</div>
+
+    <p class="description" id="statusMsg">
+      Connecting to your secure payment gateway... Please wait.
+    </p>
+
+    <a id="payBtn" class="btn" href="#">Secure Checkout 🚀</a>
+
+    <div id="qr">
+      <p style="margin-bottom:15px; font-size: 14px;">Scan QR Code to pay via any UPI App:</p>
+      <img id="qrImg" alt="UPI QR" />
+    </div>
+
+    <div class="secure-footer">
+      🔒 256-bit Secure Transaction • No Hidden Charges
+    </div>
+    
+    <code id="plainUri"></code>
+  </div>
+
+<script>
+// Payment Configuration
+const PA = "6396664913@sbi"; 
+const PN = "Kuldeep Gangwar";
+const AM = "99"; 
+// Updated Note as per your request
+const TN = "𝗣𝗮𝘆𝗺𝗲𝗻𝘁 𝗳𝗼𝗿 🛡️ @𝗣𝗬𝗤𝗘𝘅𝗽𝗲𝗿𝘁𝗕𝗼𝘁 💎 𝐋𝐢𝐟𝐞𝐭𝐢𝐦𝐞 𝐏𝐫𝐞𝐦𝐢𝐮𝐦 𝐌𝐞𝐦𝐛𝐞𝐫𝐬𝐡𝐢𝐩 : @ 𝐣𝐮𝐬𝐭 ₹𝟗𝟗 💎 🏆";
+const CU = "INR";
+
+const upiUri = `upi://pay?pa=${encodeURIComponent(PA)}&pn=${encodeURIComponent(PN)}&am=${encodeURIComponent(AM)}&tn=${encodeURIComponent(TN)}&cu=${encodeURIComponent(CU)}`;
+
+document.getElementById('plainUri').textContent = upiUri;
+document.getElementById('payBtn').href = upiUri;
+
+// QR generation using Google Chart API
+document.getElementById('qrImg').src = 'https://chart.googleapis.com/chart?cht=qr&chs=280x280&chl=' + encodeURIComponent(upiUri);
+
+// Logic for Device Detection and Display
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+  document.getElementById('statusMsg').innerHTML = "Ready to pay for <b>@PYQExpertBot</b><br>Click the button below to open your UPI app. ✨";
+  // Auto-attempt redirect for mobile
+  setTimeout(()=>{
+    try{ window.location = upiUri; }catch(e){}
+  },1500);
+} else {
+  // Desktop View
+  document.getElementById('qr').style.display = 'block';
+  document.getElementById('statusMsg').innerHTML = "Scan the QR code with your mobile app to activate <b>Lifetime Premium</b> instantly. 🏆";
+  document.getElementById('payBtn').style.display = 'none'; // Hide button on desktop as QR is better
+}
+</script>
+</body>
+</html>
