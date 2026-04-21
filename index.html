@@ -3,178 +3,196 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Premium Membership Activation</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<title>Secure Payment Gateway</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   body {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    /* Deep Violet to Indigo Gradient - Eye friendly & Professional */
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  /* Subtle background animation */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    min-height: 100vh;
   }
 
   .card {
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px); /* Modern Glassmorphism effect */
-    padding: 40px 30px;
-    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    padding: 35px 25px;
+    border-radius: 28px;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-    max-width: 450px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    max-width: 400px;
     width: 90%;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    animation: fadeIn 0.8s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    animation: slideUp 0.6s ease-out;
   }
 
-  .badge {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
-    display: inline-block;
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  h1 { margin: 10px 0; font-size: 24px; font-weight: 600; }
+  .bot-icon { font-size: 50px; margin-bottom: 10px; }
   
-  .pricing {
-    font-size: 48px;
-    font-weight: 600;
+  .badge {
+    background: #10b981;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+  }
+
+  h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  
+  .features {
+    text-align: left;
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 15px;
     margin: 20px 0;
-    color: #fff;
+    font-size: 13px;
   }
 
-  .description {
-    font-size: 15px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 25px;
+  .features-item { display: flex; align-items: center; margin-bottom: 8px; }
+  .features-item:last-child { margin-bottom: 0; }
+  .features-item i { margin-right: 10px; color: #10b981; }
+
+  .price-tag {
+    font-size: 42px;
+    font-weight: 800;
+    margin: 15px 0;
   }
 
-  .btn {
+  /* Professional Button Style */
+  .pay-btn {
     width: 100%;
-    padding: 16px;
-    border-radius: 14px;
-    background: #fff;
-    color: #764ba2;
-    font-weight: 600;
+    padding: 18px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #4c1d95;
+    font-weight: 700;
     font-size: 18px;
     text-decoration: none;
-    display: block;
-    transition: all 0.3s ease;
-    box-sizing: border-box;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  }
-
-  .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    background: #f8f9fa;
-  }
-
-  #qr {
-    margin-top: 25px;
-    display: none;
-    animation: fadeIn 0.5s ease;
-  }
-
-  #qr img {
-    border-radius: 12px;
-    border: 5px solid white;
-    background: white;
-  }
-
-  .secure-footer {
-    margin-top: 20px;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
   }
 
-  code {
-    background: rgba(0,0,0,0.2);
-    padding: 8px;
-    border-radius: 8px;
+  .pay-btn:active { transform: scale(0.98); }
+
+  #qr-container {
+    display: none;
+    margin-top: 20px;
+  }
+  
+  #qr-container img {
+    border: 8px solid white;
+    border-radius: 15px;
+    width: 200px;
+  }
+
+  .loader {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4c1d95;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  .secure-text {
     font-size: 11px;
-    display: block;
-    margin-top: 15px;
-    word-break: break-all;
-    color: #e0e0e0;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 20px;
   }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">💎 Official Premium Membership</div>
-    <h1>Unlock Lifetime Access 🛡️</h1>
-    
-    <div class="pricing">₹99</div>
 
-    <p class="description" id="statusMsg">
-      Connecting to your secure payment gateway... Please wait.
-    </p>
+<div class="card">
+  <div class="badge">Verified Merchant ✅</div>
+  <div class="bot-icon">🛡️</div>
+  <h1>@PYQExpertBot</h1>
+  <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">Lifetime Premium Activation</p>
 
-    <a id="payBtn" class="btn" href="#">Secure Checkout 🚀</a>
-
-    <div id="qr">
-      <p style="margin-bottom:15px; font-size: 14px;">Scan QR Code to pay via any UPI App:</p>
-      <img id="qrImg" alt="UPI QR" />
-    </div>
-
-    <div class="secure-footer">
-      🔒 256-bit Secure Transaction • No Hidden Charges
-    </div>
-    
-    <code id="plainUri"></code>
+  <div class="features">
+    <div class="features-item">✅ Unlock All Premium Mock Tests</div>
+    <div class="features-item">✅ Ad-Free Experience Forever</div>
+    <div class="features-item">✅ Priority Support & Updates</div>
+    <div class="features-item">✅ Personalized Performance Analytics</div>
   </div>
 
+  <div class="price-tag">₹99</div>
+
+  <a id="payLink" class="pay-btn" href="#">
+    <div id="btn-content" style="display:flex; align-items:center; gap:10px;">
+      <span>Pay ₹99 Securely</span> ➔
+    </div>
+  </a>
+
+  <div id="qr-container">
+    <p style="font-size:12px; margin-bottom:10px;">Scan QR for Desktop Payment</p>
+    <img id="qrImg" alt="Payment QR">
+  </div>
+
+  <div class="secure-text">
+    🔒 Encrypted by UPI Standard Protocols<br>
+    Automated Activation after Success
+  </div>
+</div>
+
 <script>
-// Payment Configuration
-const PA = "6396664913@sbi"; 
-const PN = "Kuldeep Gangwar";
-const AM = "99"; 
-// Updated Note as per your request
-const TN = "𝗣𝗮𝘆𝗺𝗲𝗻𝘁 𝗳𝗼𝗿 🛡️ @𝗣𝗬𝗤𝗘𝘅𝗽𝗲𝗿𝘁𝗕𝗼𝘁 💎 𝐋𝐢𝐟𝐞𝐭𝐢𝐦𝐞 𝐏𝐫𝐞𝐦𝐢𝐮𝐦 𝐌𝐞𝐦𝐛𝐞𝐫𝐬𝐡𝐢𝐩 : @ 𝐣𝐮𝐬𝐭 ₹𝟗𝟗 💎 🏆";
-const CU = "INR";
+  const PA = "6396664913@sbi";
+  const PN = "Kuldeep Gangwar";
+  const AM = "99";
+  const TN = "𝗣𝗮𝘆𝗺𝗲𝗻𝘁 𝗳𝗼𝗿 🛡️ @𝗣𝗬𝗤𝗘𝘅𝗽𝗲𝗿𝘁𝗕𝗼𝘁 💎 𝐋𝐢𝐟𝐞𝐭𝐢𝐦𝐞 𝐏𝐫𝐞𝐦𝐢𝐮𝐦 𝐌𝐞𝐦𝐛𝐞𝐫𝐬𝐡𝐢𝐩 : @ 𝐣𝐮𝐬𝐭 ₹𝟗𝟗 💎 🏆";
+  const CU = "INR";
 
-const upiUri = `upi://pay?pa=${encodeURIComponent(PA)}&pn=${encodeURIComponent(PN)}&am=${encodeURIComponent(AM)}&tn=${encodeURIComponent(TN)}&cu=${encodeURIComponent(CU)}`;
+  const upiUri = `upi://pay?pa=${encodeURIComponent(PA)}&pn=${encodeURIComponent(PN)}&am=${encodeURIComponent(AM)}&tn=${encodeURIComponent(TN)}&cu=${encodeURIComponent(CU)}`;
 
-document.getElementById('plainUri').textContent = upiUri;
-document.getElementById('payBtn').href = upiUri;
+  const payLink = document.getElementById('payLink');
+  const qrImg = document.getElementById('qrImg');
+  const qrContainer = document.getElementById('qr-container');
+  const btnContent = document.getElementById('btn-content');
 
-// QR generation using Google Chart API
-document.getElementById('qrImg').src = 'https://chart.googleapis.com/chart?cht=qr&chs=280x280&chl=' + encodeURIComponent(upiUri);
+  payLink.href = upiUri;
+  qrImg.src = 'https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=' + encodeURIComponent(upiUri);
 
-// Logic for Device Detection and Display
-if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-  document.getElementById('statusMsg').innerHTML = "Ready to pay for <b>@PYQExpertBot</b><br>Click the button below to open your UPI app. ✨";
-  // Auto-attempt redirect for mobile
-  setTimeout(()=>{
-    try{ window.location = upiUri; }catch(e){}
-  },1500);
-} else {
-  // Desktop View
-  document.getElementById('qr').style.display = 'block';
-  document.getElementById('statusMsg').innerHTML = "Scan the QR code with your mobile app to activate <b>Lifetime Premium</b> instantly. 🏆";
-  document.getElementById('payBtn').style.display = 'none'; // Hide button on desktop as QR is better
-}
+  // Advanced Redirect & Detection
+  function attemptRedirect() {
+    // Show loading state in button
+    btnContent.innerHTML = '<div class="loader"></div> Redirecting...';
+    
+    // Attempting auto-open
+    setTimeout(() => {
+      window.location.href = upiUri;
+    }, 100); 
+  }
+
+  // Device Logic
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    // Mobile: Instant Auto-Redirect
+    window.onload = attemptRedirect;
+  } else {
+    // Desktop: Show QR immediately
+    qrContainer.style.display = 'block';
+    payLink.style.display = 'none';
+  }
 </script>
+
 </body>
 </html>
