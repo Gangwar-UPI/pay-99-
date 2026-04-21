@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Secure Payment Gateway</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Premium Membership Activation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   body {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #2e1065 0%, #6d28d9 100%);
     color: white;
     display: flex;
     align-items: center;
@@ -18,140 +18,126 @@
   }
 
   .card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    padding: 35px 25px;
-    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    padding: 40px 25px;
+    border-radius: 32px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    max-width: 400px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    max-width: 420px;
     width: 90%;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    animation: slideUp 0.6s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    animation: fadeIn 0.4s ease-out;
   }
 
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
   }
 
-  .bot-icon { font-size: 50px; margin-bottom: 10px; }
-  
   .badge {
     background: #10b981;
     color: white;
-    padding: 4px 12px;
+    padding: 6px 16px;
     border-radius: 50px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
     display: inline-block;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
   }
 
-  h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  h1 { font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -0.5px; }
   
+  .bot-tag { font-size: 16px; color: #c4b5fd; margin-top: 5px; font-weight: 600; }
+
   .features {
     text-align: left;
-    background: rgba(0,0,0,0.2);
-    padding: 15px;
-    border-radius: 15px;
-    margin: 20px 0;
-    font-size: 13px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 25px 0;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .features-item { display: flex; align-items: center; margin-bottom: 8px; }
-  .features-item:last-child { margin-bottom: 0; }
-  .features-item i { margin-right: 10px; color: #10b981; }
+  .feature-row { display: flex; align-items: flex-start; margin-bottom: 12px; line-height: 1.4; }
+  .feature-row:last-child { margin-bottom: 0; }
+  .feature-row span { margin-right: 12px; font-size: 16px; }
 
-  .price-tag {
-    font-size: 42px;
-    font-weight: 800;
-    margin: 15px 0;
-  }
+  .price-section { margin: 25px 0; }
+  .amount { font-size: 52px; font-weight: 800; display: block; }
+  .perks { font-size: 12px; opacity: 0.7; margin-top: 5px; }
 
-  /* Professional Button Style */
+  /* Premium Professional Button */
   .pay-btn {
     width: 100%;
-    padding: 18px;
-    border-radius: 16px;
+    padding: 20px;
+    border-radius: 18px;
     background: #ffffff;
-    color: #4c1d95;
-    font-weight: 700;
-    font-size: 18px;
+    color: #5b21b6;
+    font-weight: 800;
+    font-size: 19px;
     text-decoration: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    transition: 0.3s;
+    gap: 12px;
+    transition: all 0.2s ease;
     border: none;
     cursor: pointer;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   }
 
-  .pay-btn:active { transform: scale(0.98); }
+  .pay-btn:active { transform: scale(0.97); background: #f3f4f6; }
 
-  #qr-container {
-    display: none;
-    margin-top: 20px;
-  }
-  
-  #qr-container img {
-    border: 8px solid white;
-    border-radius: 15px;
-    width: 200px;
-  }
+  #qr-container { display: none; margin-top: 30px; animation: fadeIn 0.5s ease; }
+  #qr-container img { border: 10px solid white; border-radius: 20px; width: 220px; }
 
-  .loader {
-    width: 20px;
-    height: 20px;
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #4c1d95;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
-
-  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-  .secure-text {
+  .footer-trust {
+    margin-top: 25px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
-    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <div class="badge">Verified Merchant ✅</div>
-  <div class="bot-icon">🛡️</div>
+  <div class="badge">✨ Verified Premium</div>
   <h1>@PYQExpertBot</h1>
-  <p style="font-size: 14px; opacity: 0.8; margin-top: 5px;">Lifetime Premium Activation</p>
+  <div class="bot-tag">Lifetime Membership</div>
 
   <div class="features">
-    <div class="features-item">✅ Unlock All Premium Mock Tests</div>
-    <div class="features-item">✅ Ad-Free Experience Forever</div>
-    <div class="features-item">✅ Priority Support & Updates</div>
-    <div class="features-item">✅ Personalized Performance Analytics</div>
+    <div class="feature-row"><span>🚀</span> <div><b>Unlimited Tests:</b> No more waiting 24 hours. Practice as much as you want!</div></div>
+    <div class="feature-row"><span>🔓</span> <div><b>Full Access:</b> Unlock all exam categories and premium PYQ sets instantly.</div></div>
+    <div class="feature-row"><span>📊</span> <div><b>Advanced Analytics:</b> Detailed rank and performance reports for every test.</div></div>
+    <div class="feature-row"><span>💎</span> <div><b>One-Time Payment:</b> Pay once and enjoy lifetime benefits without limits.</div></div>
   </div>
 
-  <div class="price-tag">₹99</div>
+  <div class="price-section">
+    <span class="amount">₹99</span>
+    <span class="perks">Secure One-Time Activation Fee</span>
+  </div>
 
   <a id="payLink" class="pay-btn" href="#">
-    <div id="btn-content" style="display:flex; align-items:center; gap:10px;">
-      <span>Pay ₹99 Securely</span> ➔
-    </div>
+    PAY ₹99 NOW 🛡️
   </a>
 
   <div id="qr-container">
-    <p style="font-size:12px; margin-bottom:10px;">Scan QR for Desktop Payment</p>
+    <p style="font-size:13px; margin-bottom:15px; font-weight:600;">Scan QR to pay from Desktop</p>
     <img id="qrImg" alt="Payment QR">
   </div>
 
-  <div class="secure-text">
-    🔒 Encrypted by UPI Standard Protocols<br>
-    Automated Activation after Success
+  <div class="footer-trust">
+    <span>🔒 Secure SSL Encryption</span>
+    <span>•</span>
+    <span>✅ Automated Activation</span>
   </div>
 </div>
 
@@ -167,28 +153,16 @@
   const payLink = document.getElementById('payLink');
   const qrImg = document.getElementById('qrImg');
   const qrContainer = document.getElementById('qr-container');
-  const btnContent = document.getElementById('btn-content');
 
   payLink.href = upiUri;
   qrImg.src = 'https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=' + encodeURIComponent(upiUri);
 
-  // Advanced Redirect & Detection
-  function attemptRedirect() {
-    // Show loading state in button
-    btnContent.innerHTML = '<div class="loader"></div> Redirecting...';
-    
-    // Attempting auto-open
-    setTimeout(() => {
-      window.location.href = upiUri;
-    }, 100); 
-  }
-
-  // Device Logic
+  // Ultra-Fast Redirection Logic
   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-    // Mobile: Instant Auto-Redirect
-    window.onload = attemptRedirect;
+    // Trigger immediately on mobile load
+    window.location.replace(upiUri);
   } else {
-    // Desktop: Show QR immediately
+    // Desktop View
     qrContainer.style.display = 'block';
     payLink.style.display = 'none';
   }
